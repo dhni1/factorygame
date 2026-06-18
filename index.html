@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lineworks Factory</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="gameCanvas" aria-label="factory world"></canvas>
+
+    <main class="hud" aria-label="game hud">
+      <section class="profile-card" id="profileButton" role="button" tabindex="0" title="프로필">
+        <div class="avatar-frame">
+          <span class="avatar-core"></span>
+        </div>
+        <div class="profile-copy">
+          <div class="profile-id" id="playerId">Operator</div>
+          <div class="profile-level">
+            <span id="playerLevel">Lv.1</span>
+            <span id="xpText">0/80 XP</span>
+          </div>
+          <div class="xp-bar" aria-hidden="true"><i id="xpFill"></i></div>
+        </div>
+      </section>
+
+      <section class="top-wallet" aria-label="resources">
+        <div class="wallet-pill gold">
+          <span class="wallet-icon coin-icon" aria-hidden="true"></span>
+          <strong id="goldAmount">120G</strong>
+        </div>
+        <div class="wallet-pill energy">
+          <span class="wallet-icon energy-icon" aria-hidden="true"></span>
+          <strong id="energyAmount">70/70</strong>
+        </div>
+        <button class="circle-button" id="saveButton" type="button" title="저장"></button>
+      </section>
+
+      <nav class="left-rail" aria-label="main menu">
+        <button class="app-icon shop-icon" type="button" data-modal="shop">
+          <i aria-hidden="true"></i>
+          <span>상점</span>
+        </button>
+        <button class="app-icon quest-icon" type="button" data-modal="quests">
+          <i aria-hidden="true"></i>
+          <span>퀘스트</span>
+        </button>
+        <button class="app-icon bag-icon" type="button" data-modal="inventory">
+          <i aria-hidden="true"></i>
+          <span>인벤토리</span>
+        </button>
+        <button class="app-icon craft-icon" type="button" data-modal="craft">
+          <i aria-hidden="true"></i>
+          <span>제작</span>
+        </button>
+      </nav>
+
+      <section class="quest-stack" id="questStack" aria-label="quest shortcuts"></section>
+
+      <nav class="build-dock" id="buildDock" aria-label="factory tools"></nav>
+
+      <button class="play-button" id="playButton" type="button">
+        <span class="crossed-tools" aria-hidden="true"></span>
+        <strong>PLAY!</strong>
+      </button>
+
+      <section class="toast-stack" id="toastStack" aria-live="polite"></section>
+    </main>
+
+    <section class="modal-backdrop" id="modalBackdrop" hidden>
+      <article class="game-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <header class="modal-header">
+          <div>
+            <span id="modalEyebrow">LINEWORKS</span>
+            <h2 id="modalTitle">창</h2>
+          </div>
+          <button class="modal-close" id="modalClose" type="button" aria-label="닫기"></button>
+        </header>
+        <div class="modal-body" id="modalBody"></div>
+      </article>
+    </section>
+
+    <section class="adventure-screen" id="adventureScreen" hidden>
+      <div class="adventure-top">
+        <div class="adventure-title">
+          <span class="crossed-tools" aria-hidden="true"></span>
+          <div>
+            <strong>모험하기</strong>
+            <span id="adventureSubtitle">월드 탐험과 보스 토벌</span>
+          </div>
+        </div>
+        <div class="adventure-wallet">
+          <span id="adventureGold">120G</span>
+          <span id="adventureEnergy">70/70</span>
+          <button class="close-adventure" id="closeAdventure" type="button" aria-label="닫기"></button>
+        </div>
+      </div>
+      <div class="adventure-cards" id="adventureCards"></div>
+    </section>
+
+    <script src="game.js"></script>
+  </body>
+</html>
